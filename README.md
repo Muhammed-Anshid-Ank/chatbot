@@ -1,43 +1,62 @@
-🚀 Built a Simple Offline Chat AI from Scratch
+# Chat AI From Scratch - Version 2
 
-As part of my AI and NLP learning journey, I built a basic conversational chatbot in Python.
+A simple conversational AI chatbot built in Python without using external AI APIs.
 
-### Features
+This project is part of my journey to understand how chatbots work internally by implementing the core concepts from scratch, including retrieval-based responses, conversation memory, context handling, and dynamic learning.
 
-- Intent Detection (Greetings, Thanks, Goodbye, etc.)
-- Knowledge Retrieval System
+## Features
+
+- TF-IDF based question retrieval
+- Cosine similarity matching
+- SQLite knowledge base
+- Conversation memory
+- Topic tracking
+- Context-aware responses
+- Dynamic learning during chat sessions
+- Modular project structure
+
+## Tech Stack
+
+- Python
+- SQLite
+- scikit-learn
 - TF-IDF Vectorization
-- Cosine Similarity Search
-- JSON-based Knowledge Base
+- Cosine Similarity
+- Object-Oriented Programming (OOP)
 
+## Project Structure
 
-### Tech Stack
+├── chatbot.py
+├── setup_db.py
+├── requirements.txt
+│
+├── data/
+│   └── knowledge.db
+│
+└── core/
+    ├── database.py
+    ├── retrieval.py
+    ├── memory.py
+    └── context.py
+```
 
-* Python
-* scikit-learn
-* JSON
-* TF-IDF (Term Frequency – Inverse Document Frequency)
-* Cosine Similarity
-* Basic NLP Preprocessing
-
-### How It Works
+## How It Works
 
 1. User enters a question.
-2. The chatbot preprocesses the text.
-3. TF-IDF converts questions into numerical vectors.
-4. Cosine similarity compares the user's question with stored knowledge.
-5. The most relevant answer is returned.
+2. Context resolver updates the query using the current conversation topic.
+3. TF-IDF converts stored questions and the user query into vectors.
+4. Cosine similarity finds the closest matching question.
+5. The chatbot returns the corresponding answer.
+6. If no answer is found, the chatbot can learn new information and store it in SQLite.
 
-Example:
 
-User: "Do you know Python?"
+## Current Limitations
 
-Bot: "Python is a high-level programming language."
+- Uses TF-IDF instead of semantic understanding
+- Limited context tracking
+- Single-topic conversation memory
+- No web interface yet
+- No deep language understanding
 
-### Current Limitations
 
-* Does not understand context across multiple messages.
-* Relies on predefined knowledge.
-* Uses keyword-based similarity rather than semantic understanding.
-* Cannot generate new responses like modern LLMs.
-* Performance depends on the quality of stored Q&A pairs.
+Built for learning and understanding the fundamentals behind conversational AI systems.
