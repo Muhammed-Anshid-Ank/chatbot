@@ -1,67 +1,52 @@
-import json
-import random
+from core.database import Database
+from core.retrieval import RetrievalBot
+from core.memory import Memory
+from core.context import ContextResolver
 
-from preprocess import clean_text
-from retrieval import RetrievalBot
+db = Database("data/knowledge.db")
 
-with open("data/intents.json") as f:
-    intents = json.load(f)
+knowledge = db.get_all_knowledge()
 
-retrieval_bot = RetrievalBot(
-    "data/knowledge.json"
-)
+bot = RetrievalBot(knowledge)
 
+memory = Memory()
 
-def detect_intent(user_input):
-
-    user_input = clean_text(user_input)
-
-    for intent in intents["intents"]:
-
-        for pattern in intent["patterns"]:
-
-            if pattern in user_input:
-                return intent
-
-    return None
+resolver = ContextResolver()
 
 
-print("=== Simple Chat AI ===")
+print("\n=== Chat AI V2 ===")
+
 print("Type quit to exit\n")
 
 while True:
-
     user_input = input("You: ")
 
     if user_input.lower() == "quit":
-
-        print("Bot: Goodbye!")
         break
 
-    intent = detect_intent(
-        user_input
-    )
+    query = resolver.resolve(user_input, memory.get_topic())
 
-    if intent:
+    result = bot.search(query)
 
-        response = random.choice(
-            intent["responses"]
-        )
+    if result:
+        print(f"Bot: {result['answer']}")
 
-        print("Bot:", response)
+        memory.set_topic(result["topic"])
 
-        continue
+        memory.add_history(user_input, result["answer"])
 
-    answer = retrieval_bot.get_response(
-        user_input
-    )
+    else:
+        print("Bot: I don't know that.")
 
-    if answer:
+        teach = input("Teach me? (y/n): ")
 
-        print("Bot:", answer)
+        if teach.lower() == "y":
+            topic = input("Topic: ")
 
-        continue
+            answer = input("Answer: ")
 
-    print(
-        "Bot: Sorry, I don't know about that yet."
-    )
+            db.add_knowledge(topic, user_input, answer)
+
+            bot.reload(db.get_all_knowledge())
+
+            print("Bot: Learned successfully.")
